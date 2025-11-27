@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Item List</h1>
+<a href="{% url 'item_create' %}">Add New Item</a>
+<ul>
+    {% for item in items %}
+    <li>
+        {{item.name}} - {{item.price}}
+        <a href={% url 'item_update' item.id %}>Update</a>
+        <a href={% url 'item_delete' item.id %}>Delete</a></a>>
+    </li>
+    {% endfor %}
+</ul>
+</body>
+</html>
